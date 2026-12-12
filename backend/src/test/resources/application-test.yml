@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:parabloom;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  flyway:
+    enabled: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  media:
+    dir: build/test-media
+  jwt:
+    secret: parabloom-test-secret-0123456789-abcdefghijklmnop
+    expiration-hours: 72
+  cors:
+    allowed-origins: "*"
+  delivery:
+    fee: 3.00
+    free-from: 50.00
+  admin:
+    email: admin@parabloom.test
+    password: ""
+  mail:
+    enabled: false
+    from: no-reply@parabloom.test
+    public-url: http://localhost:8080
+  security:
+    rate-limit: 0
+
+logging:
+  level:
+    com.parabloom.backend: WARN

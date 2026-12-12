@@ -1,0 +1,93 @@
+# ParaBloom - full local stack: PostgreSQL 17, MailHog and the Spring Boot API.
+#
+# Usage (from the repository root):
+#   copy .env.example .env    # then adjust the values
+#   docker compose up --build
+#
+# The Flutter app is not containerised: run it from /frontend with
+#   flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: parabloom-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-parabloom_db}
+      POSTGRES_USER: ${POSTGRES_USER:-parabloom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-parabloom}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - parabloom_pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-parabloom} -d ${POSTGRES_DB:-parabloom_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: parabloom-mailhog
+    restart: unless-stopped
+    ports:
+      - "${MAIL_PORT:-1025}:1025"
+      - "${MAIL_UI_PORT:-8025}:8025"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: parabloom-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-parabloom_db}
+      DB_USER: ${POSTGRES_USER:-parabloom}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-parabloom}
+      JWT_SECRET: ${JWT_SECRET:-parabloom-local-dev-secret-change-me-0123456789abcdef}
+      JWT_EXPIRATION_HOURS: ${JWT_EXPIRATION_HOURS:-72}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-*}
+      MARKET: ${MARKET:-FR}
+      DELIVERY_FEE: ${DELIVERY_FEE:-3.00}
+      FREE_DELIVERY_FROM: ${FREE_DELIVERY_FROM:-50.00}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@parabloom.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin123!}
+      MEDIA_DIR: /app/media
+      MAIL_ENABLED: ${MAIL_ENABLED:-true}
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      MAIL_FROM: ${MAIL_FROM:-no-reply@parabloom.local}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-10}
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    volumes:
+      - parabloom_media:/app/media
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:8080/actuator/health || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  parabloom_pgdata:
+    name: parabloom_pgdata
+  parabloom_media:
+    name: parabloom_media

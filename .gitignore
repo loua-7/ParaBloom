@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Java / Maven
+target/
+**/target/
+
+# Python tooling
+__pycache__/
+*.pyc
+
+# Flutter / Dart
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins-dependencies
+frontend/android/local.properties
+frontend/ios/Pods/
+frontend/ios/Flutter/ephemeral/
+frontend/macos/Pods/
+
+# Local runtime files
+*.pid
+backend/backend-run.log
+backend/backend-run.err
+frontend/webserver.log
+frontend/webserver.err
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db

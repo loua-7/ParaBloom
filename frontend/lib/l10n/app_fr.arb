@@ -1,0 +1,1009 @@
+{
+  "appName": "ParaBloom",
+  "appTagline": "Votre parapharmacie en ligne",
+  "appFooter": "ParaBloom · Parapharmacie en ligne",
+  "appCopyright": "© 2026 ParaBloom — Démonstration",
+  "loading": "Chargement…",
+  "loadingCatalogue": "Chargement du catalogue…",
+  "loadingProduct": "Chargement du produit…",
+  "loadingReviews": "Chargement des avis…",
+  "loadingAddresses": "Chargement de vos adresses…",
+  "loadingOrders": "Chargement de vos commandes…",
+  "loadingFavourites": "Chargement de vos favoris…",
+  "loadingOrder": "Chargement de votre commande…",
+  "retry": "Réessayer",
+  "errorTitle": "Oups, un imprévu",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "close": "Fermer",
+  "edit": "Modifier",
+  "add": "Ajouter",
+  "seeAll": "Voir tout",
+  "back": "Retour",
+  "continueLabel": "Continuer",
+  "search": "Rechercher",
+  "clear": "Effacer",
+  "all": "Tout",
+  "apply": "Appliquer",
+  "free": "Offerte",
+  "view": "Voir",
+  "share": "Partager",
+  "comingSoon": "Cette page arrive bientôt.",
+  "requiredField": "Ce champ est obligatoire",
+  "navHome": "Accueil",
+  "navCatalogue": "Catalogue",
+  "navCart": "Panier",
+  "navProfile": "Profil",
+  "notifications": "Notifications",
+  "homeGreeting": "Bonjour {name} !",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingGuest": "Bonjour !",
+  "homeSubtitle": "Votre parapharmacie en ligne, livrée avec soin.",
+  "searchHint": "Rechercher un produit, une marque…",
+  "byNeed": "Par besoin",
+  "bestSellers": "Meilleures ventes",
+  "flashSales": "Ventes flash",
+  "newArrivals": "Nouveautés",
+  "recommendedForYou": "Recommandé pour vous",
+  "recentlyViewed": "Vus récemment",
+  "ourBrands": "Nos maisons",
+  "trustFreeDelivery": "Livraison offerte dès {amount}",
+  "@trustFreeDelivery": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trustSecurePayment": "Paiement sécurisé",
+  "trustPharmacist": "Conseils pharmacie",
+  "trustReturns": "Retours faciles sous 30 jours",
+  "newsletterTitle": "Restons en contact",
+  "newsletterBody": "Recevez nos conseils et offres, sans spam.",
+  "newsletterHint": "Votre adresse e-mail",
+  "newsletterButton": "Je m'inscris",
+  "newsletterThanks": "Merci ! Votre inscription est enregistrée.",
+  "newsletterInvalid": "Saisissez une adresse e-mail valide.",
+  "footerAbout": "À propos",
+  "footerHelp": "Aide",
+  "footerLegal": "Informations légales",
+  "footerContact": "Contact",
+  "footerShipping": "Livraison",
+  "footerReturns": "Retours",
+  "footerPrivacy": "Confidentialité",
+  "footerTerms": "CGV",
+  "flashEndsIn": "Se termine dans {time}",
+  "@flashEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "flashEnded": "Offre terminée",
+  "promoTitle": "Jusqu'à -20 %",
+  "promoBody": "Avec le code PARA20 sur votre panier. Livraison offerte dès {amount} après remise.",
+  "@promoBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "promoShopNow": "J'en profite",
+  "categoryTitle": "Catégories",
+  "catalogueTitle": "Catalogue",
+  "resultOne": "{count} produit",
+  "@resultOne": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsMany": "{count} produits",
+  "@resultsMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filters": "Filtres",
+  "clearAll": "Tout effacer",
+  "filterCategories": "Catégories",
+  "filterBrands": "Marques",
+  "filterNeeds": "Besoins",
+  "filterPrice": "Prix",
+  "inStockOnly": "En stock uniquement",
+  "onSaleOnly": "En promotion",
+  "sortPopular": "Popularité",
+  "sortPriceAsc": "Prix croissant",
+  "sortPriceDesc": "Prix décroissant",
+  "sortRating": "Mieux notés",
+  "sortNewest": "Nouveautés",
+  "noResultsTitle": "Aucun produit trouvé",
+  "noResultsSubtitle": "Essayez un autre mot-clé ou retirez des filtres.",
+  "recentSearches": "Recherches récentes",
+  "clearHistory": "Effacer l'historique",
+  "suggestionsProducts": "Produits",
+  "suggestionsBrands": "Marques",
+  "suggestionsCategories": "Catégories",
+  "gridView": "Grille",
+  "listView": "Liste",
+  "productsIn": "Produits · {name}",
+  "@productsIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFilters": "Filtres actifs",
+  "applyFilters": "Voir les produits",
+  "filterCount": "{count}",
+  "@filterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickFilters": "Filtres rapides",
+  "onSale": "En promotion",
+  "newIn": "Nouveau",
+  "brandPageTitle": "Marque",
+  "categoryPageTitle": "Catégorie",
+  "searchTapHint": "Saisissez au moins 2 caractères",
+  "description": "Description",
+  "ingredients": "Ingrédients (INCI)",
+  "usageAdvice": "Conseils d'utilisation",
+  "precautions": "Précautions d'emploi",
+  "sizeLabel": "Contenance",
+  "quantityLabel": "Quantité",
+  "inStockLabel": "En stock",
+  "lowStock": "Plus que {count} en stock",
+  "@lowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outOfStock": "Rupture de stock",
+  "addToCart": "Ajouter au panier",
+  "addedShort": "Ajouté",
+  "quantityDecrease": "Diminuer la quantité",
+  "quantityIncrease": "Augmenter la quantité",
+  "productCardLabel": "{name} par {brand}, {price}",
+  "@productCardLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "brand": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "unavailable": "Produit indisponible",
+  "addedToCart": "{name} ajouté au panier.",
+  "@addedToCart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewCart": "Voir",
+  "wishlistAdd": "Ajouter aux favoris",
+  "wishlistRemove": "Retirer des favoris",
+  "loginWishlist": "Connectez-vous pour ajouter un favori.",
+  "loginReview": "Connectez-vous pour laisser un avis.",
+  "ratingSummary": "{rating} · {count} avis",
+  "@ratingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTitle": "Avis ({count})",
+  "@reviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writeReview": "Écrire un avis",
+  "noReviewsTitle": "Aucun avis pour le moment",
+  "noReviewsSubtitle": "Soyez la première personne à partager votre expérience.",
+  "verifiedPurchase": "Achat vérifié",
+  "helpfulCount": "Utile ({count})",
+  "@helpfulCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "helpfulThanks": "Merci pour votre vote.",
+  "reviewDialogTitle": "Votre avis",
+  "reviewHint": "Partagez votre expérience…",
+  "publish": "Publier",
+  "thanksReview": "Merci pour votre avis !",
+  "deliveryEstimate": "Livraison estimée le {date}",
+  "@deliveryEstimate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "freePickup": "Retrait gratuit",
+  "vatIncludedLabel": "Prix TTC · TVA {rate} %",
+  "@vatIncludedLabel": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementDisclaimer": "Ce produit est un complément alimentaire, il ne remplace pas une alimentation variée et équilibrée.",
+  "pharmacistAdviceTitle": "Le conseil de nos pharmaciens",
+  "pharmacistAdviceBody": "Utilisez ce soin dans le cadre d'une routine régulière. En cas de doute, demandez conseil à votre pharmacien.",
+  "completeRoutine": "Complétez votre routine",
+  "boughtTogether": "Achetés ensemble",
+  "bundleAddTotal": "Ajouter les deux · {amount}",
+  "@bundleAddTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bundleAdded": "Les deux produits ont été ajoutés au panier.",
+  "shareProduct": "Partager le produit",
+  "shareCopied": "Lien du produit copié.",
+  "brandLink": "Voir la marque",
+  "starDistribution": "Répartition des notes",
+  "reviewSortRecent": "Plus récents",
+  "reviewSortRating": "Meilleures notes",
+  "reviewSortHelpful": "Plus utiles",
+  "saleLabel": "-{percent} %",
+  "@saleLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "newLabel": "Nouveau",
+  "loyaltyPoints": "{count} points fidélité",
+  "@loyaltyPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loginToVote": "Connectez-vous pour voter.",
+  "cartTitle": "Mon panier ({count})",
+  "@cartTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyCartTitle": "Votre panier est vide",
+  "emptyCartBody": "Parcourez le catalogue et ajoutez vos essentiels beauté.",
+  "discoverCatalogue": "Découvrir le catalogue",
+  "freeDeliveryRemaining": "Plus que {amount} pour la livraison offerte.",
+  "@freeDeliveryRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "freeDeliveryReached": "Livraison offerte débloquée !",
+  "promoCode": "Code promo",
+  "promoHint": "BLOOM10 ou PARA20",
+  "remove": "Retirer",
+  "promoApplied": "Code {code} appliqué : -{percent} %",
+  "@promoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subtotal": "Sous-total",
+  "discountLabel": "Remise",
+  "deliveryLabel": "Livraison",
+  "totalLabel": "Total",
+  "checkout": "Passer la commande",
+  "continueShopping": "Continuer mes achats",
+  "vatLine": "Dont TVA ({rate} %) : {amount}",
+  "@vatLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCart": "Vider",
+  "itemOne": "{count} article",
+  "@itemOne": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsMany": "{count} articles",
+  "@itemsMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutTitle": "Commande",
+  "stepReception": "Réception",
+  "stepPayment": "Paiement",
+  "stepSummary": "Confirmation",
+  "receptionMode": "Mode de réception",
+  "deliveryOption": "Livraison",
+  "pickupOption": "Retrait",
+  "freeInPharmacy": "Gratuit en pharmacie",
+  "deliveryAddress": "Adresse de livraison",
+  "noAddressStored": "Vous n'avez pas encore d'adresse enregistrée. Ajoutez-en une pour continuer.",
+  "addAddress": "Ajouter une adresse",
+  "pickupPointAddress": "ParaBloom Pharmacie\n12 rue de la Santé, 75014 Paris",
+  "pickupHours": "Retrait du lundi au samedi, 9 h – 19 h.",
+  "paymentMode": "Mode de paiement",
+  "cardPayment": "Carte bancaire",
+  "walletPayment": "Portefeuille ParaBloom",
+  "codPayment": "Paiement à la livraison",
+  "cardHint": "Paiement simulé, aucun débit réel.",
+  "walletHint": "Solde de démonstration.",
+  "codHint": "Réglez le livreur en espèces.",
+  "simulatedPayment": "Le paiement est simulé pour cette démonstration : aucune carte n'est débitée.",
+  "orderSummary": "Récapitulatif",
+  "payAmount": "Payer {amount}",
+  "@payAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addressToConfirm": "Adresse à confirmer",
+  "errorEmptyCart": "Votre panier est vide.",
+  "chooseAddress": "Choisissez une adresse de livraison.",
+  "backToCart": "Panier",
+  "receptionLabel": "Réception",
+  "paymentLabelCheckout": "Paiement",
+  "pickupInPharmacy": "Retrait en pharmacie",
+  "deliveryFeeShort": "{fee} · offerte dès {threshold}",
+  "@deliveryFeeShort": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTitle": "Connexion",
+  "welcomeBack": "Bon retour parmi nous",
+  "loginSubtitle": "Connectez-vous pour retrouver vos commandes, vos adresses et vos favoris.",
+  "emailLabel": "Adresse e-mail",
+  "passwordLabel": "Mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "loginButton": "Se connecter",
+  "createAccount": "Créer un compte",
+  "accountCreated": "Votre compte ParaBloom est créé.",
+  "welcomeMessage": "Bienvenue chez ParaBloom !",
+  "registerTitle": "Créer un compte",
+  "registerSubtitle": "Créez votre compte pour commander et suivre vos livraisons.",
+  "registerHeading": "Rejoignez ParaBloom",
+  "fullName": "Nom complet",
+  "phoneOptional": "Téléphone (facultatif)",
+  "passwordMin": "Mot de passe (8 caractères minimum)",
+  "confirmPassword": "Confirmer le mot de passe",
+  "createMyAccount": "Créer mon compte",
+  "alreadyAccount": "J'ai déjà un compte",
+  "nameRequired": "Le nom est obligatoire",
+  "emailRequired": "L'e-mail est obligatoire",
+  "emailInvalid": "Adresse e-mail invalide",
+  "passwordRequired": "Le mot de passe est obligatoire",
+  "passwordMinError": "Le mot de passe doit contenir au moins 8 caractères",
+  "passwordsMismatch": "Les mots de passe ne correspondent pas",
+  "forgotTitle": "Réinitialiser votre mot de passe",
+  "forgotSubtitle": "Saisissez l'adresse e-mail de votre compte. Si elle existe, un lien de réinitialisation vous sera envoyé et votre demande sera transmise à l'administrateur, qui peut aussi vous communiquer un nouveau mot de passe.",
+  "sendLink": "Envoyer le lien",
+  "backToLogin": "Retour à la connexion",
+  "errorOccurred": "Une erreur est survenue.",
+  "apiTimeout": "Le serveur met trop de temps à répondre.",
+  "apiOffline": "Impossible de joindre le serveur.",
+  "apiInvalidRequest": "La requête est invalide.",
+  "apiAuthenticationRequired": "Authentification requise.",
+  "apiForbidden": "Accès refusé.",
+  "apiNotFound": "Élément introuvable.",
+  "apiConflict": "Un conflit est survenu.",
+  "apiInvalidResponse": "Réponse du serveur invalide.",
+  "promoEnterCode": "Saisissez un code promo.",
+  "promoInvalidCode": "Code promo invalide.",
+  "standardVariant": "Standard",
+  "pointsShort": "{points} pts",
+  "@pointsShort": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "myAccount": "Mon compte",
+  "accountPromptTitle": "Votre compte ParaBloom",
+  "accountPromptSubtitle": "Connectez-vous pour suivre vos commandes, gérer vos adresses et vos favoris.",
+  "guestPerksFreeDelivery": "Livraison offerte dès {amount}",
+  "@guestPerksFreeDelivery": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPerksPickup": "Retrait gratuit en pharmacie",
+  "guestPerksFavourites": "Favoris synchronisés",
+  "statOrders": "Commandes",
+  "statFavourites": "Favoris",
+  "statStatus": "Statut",
+  "statusClient": "Client",
+  "statusAdmin": "Admin",
+  "myOrders": "Mes commandes",
+  "myOrdersSubtitle": "Suivi et historique",
+  "myAddresses": "Mes adresses",
+  "myAddressesSubtitle": "Livraison et facturation",
+  "myFavourites": "Mes favoris",
+  "favouritesCount": "{count} produit enregistré",
+  "@favouritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPanel": "Panneau d'administration",
+  "adminPanelSubtitle": "Accessible depuis le navigateur",
+  "adminDialogTitle": "Administration ParaBloom",
+  "adminDialogBody": "Ouvrez le panneau d'administration dans votre navigateur pour gérer les produits, les stocks et les commandes.",
+  "settings": "Paramètres",
+  "settingsSubtitle": "Notifications et informations",
+  "logout": "Se déconnecter",
+  "logoutSubtitle": "À bientôt !",
+  "logoutConfirm": "Se déconnecter ?",
+  "logoutBody": "Vous pourrez vous reconnecter à tout moment.",
+  "editProfile": "Modifier mon profil",
+  "profileUpdated": "Profil mis à jour.",
+  "myInfo": "Mes informations",
+  "currentPassword": "Mot de passe actuel",
+  "newPassword": "Nouveau mot de passe (8 caractères min.)",
+  "changePassword": "Modifier le mot de passe",
+  "sensitiveZone": "Zone sensible",
+  "deleteAccount": "Supprimer mon compte",
+  "deleteAccountConfirm": "Supprimer définitivement votre compte ?",
+  "deleteAccountBody": "Cette action est irréversible. Vos commandes sont anonymisées.",
+  "passwordChanged": "Mot de passe modifié.",
+  "passwordMinSnack": "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+  "addressesTitle": "Mes adresses",
+  "addAddressShort": "Ajouter",
+  "noAddressesTitle": "Aucune adresse enregistrée",
+  "noAddressesSubtitle": "Ajoutez une adresse pour vos livraisons.",
+  "deleteAddressTitle": "Supprimer cette adresse ?",
+  "deleteAddressBody": "Cette action est définitive.",
+  "editAddress": "Modifier l'adresse",
+  "newAddress": "Nouvelle adresse",
+  "labelField": "Libellé (Maison, Bureau…)",
+  "streetField": "Adresse",
+  "cityField": "Ville",
+  "postcodeField": "Code postal",
+  "useMyLocation": "Utiliser ma position",
+  "locating": "Localisation en cours…",
+  "removeLocation": "Retirer la position",
+  "locationCaptured": "Position enregistrée : {coords}",
+  "@locationCaptured": {
+    "placeholders": {
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "locationServiceDisabled": "Activez la localisation de votre appareil pour utiliser cette fonction.",
+  "locationPermissionDenied": "Localisation refusée. Vous pouvez saisir l'adresse manuellement.",
+  "locationPermissionDeniedForever": "Localisation bloquée. Autorisez-la dans les réglages du navigateur ou de l'appareil.",
+  "locationTimeout": "La position n'a pas pu être obtenue. Réessayez.",
+  "locationUnsupported": "La localisation n'est pas disponible sur cet appareil.",
+  "locationError": "Impossible d'obtenir votre position.",
+  "locationMapAttribution": "Carte © OpenStreetMap",
+  "phoneField": "Téléphone",
+  "saveAddress": "Enregistrer",
+  "labelRequired": "Le libellé est obligatoire",
+  "streetRequired": "L'adresse est obligatoire",
+  "cityRequired": "La ville est obligatoire",
+  "phoneRequired": "Le téléphone est obligatoire",
+  "settingsTitle": "Paramètres",
+  "notificationsSection": "Notifications",
+  "orderUpdates": "Suivi de commande",
+  "orderUpdatesSubtitle": "Alertes à chaque changement de statut.",
+  "offersPromos": "Offres et promotions",
+  "offersPromosSubtitle": "Codes promo et nouveautés ParaBloom.",
+  "applicationSection": "Application",
+  "versionLabel": "Version",
+  "serverLabel": "Serveur",
+  "languageLabel": "Langue",
+  "marketLabel": "Marché",
+  "aboutSection": "À propos",
+  "aboutBody": "Parapharmacie en ligne : soins visage et corps, cheveux, hygiène, bébé et compléments. Conseils et sélection réalisés avec des pharmaciens.",
+  "demoLine": "Paiement simulé · Livraison {fee} · Offerte dès {threshold} · Retrait gratuit",
+  "@demoLine": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "frenchLanguage": "Français",
+  "englishLanguage": "English",
+  "arabicLanguage": "العربية",
+  "marketFrance": "France (EUR)",
+  "marketUK": "Royaume-Uni (GBP)",
+  "marketTunisia": "Tunisie (TND)",
+  "languageChanged": "Langue mise à jour.",
+  "marketChanged": "Marché mis à jour.",
+  "ordersTitle": "Mes commandes",
+  "noOrdersTitle": "Aucune commande pour le moment",
+  "noOrdersBody": "Vos commandes et leur suivi apparaîtront ici.",
+  "orderArticles": "{count} article",
+  "@orderArticles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderedOn": "Commandé le {date}",
+  "@orderedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingTitle": "Suivi de commande",
+  "refresh": "Actualiser",
+  "orderNotFound": "Commande introuvable.",
+  "updateFailed": "Actualisation impossible : {error}",
+  "@updateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveredTitle": "Commande livrée",
+  "orderDeliveredBody": "Merci pour votre confiance. À bientôt sur ParaBloom !",
+  "orderPreparingBody": "Nous préparons votre commande avec soin. Cette page se met à jour automatiquement.",
+  "articlesTitle": "Articles",
+  "deliverySection": "Livraison",
+  "pickupAddress": "Retrait en pharmacie\n12 rue de la Santé, 75014 Paris",
+  "paymentPrefix": "Paiement : {method}",
+  "@paymentPrefix": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReceived": "Reçue",
+  "statusPreparing": "En préparation",
+  "statusInDelivery": "En livraison",
+  "statusDelivered": "Livrée",
+  "notificationOrder": "Commande {reference} · {status}",
+  "@notificationOrder": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noNotificationsTitle": "Aucune notification",
+  "noNotificationsBody": "Vous serez informé du suivi de vos commandes ici.",
+  "notificationsTitle": "Notifications",
+  "priceIncVat": "Prix TTC · TVA {rate} %",
+  "@priceIncVat": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "loginCheckout": "Connectez-vous pour finaliser votre commande.",
+  "@loginCheckout": {
+    "description": "Shown when a guest tries to check out."
+  },
+  "wishlistGuestTitle": "Vos favoris vous attendent",
+  "@wishlistGuestTitle": {
+    "description": "wishlistGuestTitle"
+  },
+  "wishlistGuestBody": "Connectez-vous pour retrouver les produits que vous avez enregistrés.",
+  "@wishlistGuestBody": {
+    "description": "wishlistGuestBody"
+  },
+  "noFavouritesTitle": "Aucun favori pour le moment",
+  "@noFavouritesTitle": {
+    "description": "noFavouritesTitle"
+  },
+  "noFavouritesBody": "Touchez le cœur d'un produit pour le retrouver ici.",
+  "@noFavouritesBody": {
+    "description": "noFavouritesBody"
+  },
+  "versionValue": "1.0.0 (démo)",
+  "@versionValue": {
+    "description": "versionValue"
+  },
+  "statusCancelled": "Annulée",
+  "pointsLabel": "Points fidélité",
+  "loyaltyTitle": "Mes points fidélité",
+  "loyaltySubtitle": "Cumulez des points à chaque commande et échangez-les contre des remises.",
+  "tierBronze": "Bronze",
+  "tierSilver": "Argent",
+  "tierGold": "Or",
+  "loyaltyNextTier": "{points} points avant le niveau {tier}",
+  "@loyaltyNextTier": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "loyaltyProgress": "{current} / {goal} points",
+  "@loyaltyProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyRewards": "Récompenses",
+  "loyaltyRewardDesc": "-{percent} % avec le code {code}",
+  "@loyaltyRewardDesc": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "redeem": "Échanger",
+  "redeemConfirmTitle": "Échanger {points} points ?",
+  "@redeemConfirmTitle": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "redeemConfirmBody": "Vous obtiendrez un code promo de -{percent} %.",
+  "@redeemConfirmBody": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "redeemSuccessTitle": "Votre code promo",
+  "redeemSuccessBody": "Utilisez le code {code} dans votre panier.",
+  "@redeemSuccessBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyCode": "Copier le code",
+  "codeCopied": "Code copié.",
+  "loyaltyEmpty": "Passez une commande pour gagner vos premiers points.",
+  "pointsEarned": "Vous avez gagné {points} points avec cette commande.",
+  "@pointsEarned": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "myEssentials": "Mes essentiels",
+  "essentialsSubtitle": "Vos produits les plus commandés.",
+  "essentialsEmptyTitle": "Aucun essentiel pour le moment",
+  "essentialsEmptyBody": "Vos produits récurrents apparaîtront ici après vos commandes.",
+  "replenish": "Réapprovisionner",
+  "reorder": "Recommander",
+  "reorderAdded": "{count} article(s) ajouté(s) au panier.",
+  "@reorderAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reorderReminderTitle": "Il est temps de réapprovisionner",
+  "reorderReminderBody": "Votre dernière commande date de {days} jours. Pensez à vos essentiels.",
+  "@reorderReminderBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reorderReminderAction": "Voir mes essentiels",
+  "orderTimeline": "Suivi détaillé",
+  "cancelOrder": "Annuler la commande",
+  "cancelOrderConfirm": "Annuler cette commande ?",
+  "cancelOrderBody": "Les produits seront remis en stock et les points gagnés retirés.",
+  "orderCancelled": "Commande annulée.",
+  "downloadInvoice": "Télécharger la facture",
+  "invoiceUnavailable": "Facture indisponible.",
+  "invoiceDownloaded": "Facture téléchargée.",
+  "invoiceTitle": "Facture {reference}",
+  "@invoiceTitle": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "orderNotes": "Note de commande",
+  "orderNotesHint": "Instructions de livraison, code d'accès…",
+  "pickupPointTitle": "Point de retrait",
+  "pickupPointChoose": "Choisissez une pharmacie",
+  "pickupPointRequired": "Choisissez un point de retrait.",
+  "pickupHoursLabel": "Horaires : {hours}",
+  "@pickupHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryStandard": "Livraison standard",
+  "deliveryExpress": "Livraison express",
+  "deliveryStandardFee": "{fee} · sous 2 à 4 jours",
+  "@deliveryStandardFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryExpressFee": "+{fee} · sous 24 h",
+  "@deliveryExpressFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmationTitle": "Commande confirmée !",
+  "confirmationBody": "Merci {name}, votre commande {reference} est bien reçue.",
+  "@confirmationBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmationEmail": "Un e-mail de confirmation vient de vous être envoyé.",
+  "confirmationTrack": "Suivre ma commande",
+  "confirmationContinue": "Continuer mes achats",
+  "freeDeliveryProgress": "{remaining} avant la livraison offerte",
+  "@freeDeliveryProgress": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "saveForLater": "Pour plus tard",
+  "savedForLaterTitle": "Gardés pour plus tard",
+  "moveToCart": "Remettre au panier",
+  "priceChanged": "Le prix de cet article a changé : {price}.",
+  "@priceChanged": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceChangedApply": "Mettre à jour",
+  "stockChanged": "Stock disponible : {count}. Quantité ajustée.",
+  "@stockChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlyXLeft": "Plus que {count} en stock",
+  "@onlyXLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youMayAlsoLike": "Complétez votre routine",
+  "markAllRead": "Tout marquer comme lu",
+  "deviceNotifications": "Notifications sur cet appareil",
+  "deviceNotificationsSubtitle": "Alertes système lorsque l'application est ouverte.",
+  "notificationPermissionDenied": "Notifications système refusées.",
+  "notificationDeviceBody": "Votre commande {reference} est maintenant : {status}.",
+  "@notificationDeviceBody": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingTitle1": "Bienvenue chez ParaBloom",
+  "onboardingBody1": "Votre parapharmacie en ligne, avec des conseils de pharmaciens.",
+  "onboardingTitle2": "Livraison ou retrait",
+  "onboardingBody2": "Livraison offerte dès {amount}, ou retrait gratuit en pharmacie.",
+  "@onboardingBody2": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingTitle3": "Suivez et recommandez",
+  "onboardingBody3": "Suivez vos commandes, téléchargez vos factures et recommandez en un geste.",
+  "onboardingSkip": "Passer",
+  "onboardingNext": "Suivant",
+  "onboardingStart": "C'est parti",
+  "onboardingPage": "Page {current} sur {total}",
+  "@onboardingPage": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "faqTitle": "Questions fréquentes",
+  "faqSubtitle": "Livraison, retours, paiement…",
+  "contactTitle": "Contact",
+  "contactSubtitle": "Notre équipe vous répond.",
+  "contactIntro": "Une question ? Notre équipe vous répond sous 24 h ouvrées.",
+  "contactName": "Votre nom",
+  "contactEmail": "Votre e-mail",
+  "contactMessage": "Votre message",
+  "contactSend": "Envoyer le message",
+  "contactSent": "Message envoyé. Nous vous répondons rapidement.",
+  "contactEmailUs": "Écrire à {email}",
+  "@contactEmailUs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "contactCallUs": "Appeler {phone}",
+  "@contactCallUs": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "faqQ1": "Quels sont les délais de livraison ?",
+  "faqA1": "La livraison standard arrive sous 2 à 4 jours ouvrés. L'express arrive sous 24 h. Le retrait en pharmacie est gratuit et disponible sous 2 h.",
+  "faqQ2": "La livraison est-elle offerte ?",
+  "faqA2": "La livraison est offerte dès {amount} après remise. Le retrait en pharmacie reste gratuit sans minimum.",
+  "@faqA2": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "faqQ3": "Comment suivre ma commande ?",
+  "faqA3": "Ouvrez Mes commandes pour voir la timeline détaillée, télécharger votre facture ou recommander en un geste.",
+  "faqQ4": "Puis-je annuler ma commande ?",
+  "faqA4": "Oui, tant que la commande est au statut « Reçue ». Les produits sont alors remis en stock et les points retirés.",
+  "faqQ5": "Le paiement est-il réel ?",
+  "faqA5": "Non. Cette démonstration simule le paiement : aucun montant n'est débité.",
+  "legalTitle": "Informations légales",
+  "legalSubtitle": "CGV, mentions légales, confidentialité.",
+  "termsTitle": "Conditions générales de vente",
+  "mentionsTitle": "Mentions légales",
+  "privacyTitle": "Politique de confidentialité",
+  "cookiesTitle": "Cookies et consentement",
+  "termsBody": "ParaBloom est une démonstration. Les commandes, paiements et livraisons sont simulés. Les prix sont affichés TTC, la TVA est de 20 %. Le droit de rétractation de 14 jours s'applique aux produits non ouverts. Les produits de parapharmacie ne remplacent pas un avis médical.",
+  "mentionsBody": "ParaBloom — démonstration pédagogique. Siège fictif : 12 rue de la Santé, 75014 Paris. Directeur de publication : l'équipe ParaBloom. Hébergement : environnement local de démonstration. Contact : contact@parabloom.fr.",
+  "privacyBody": "Nous conservons votre nom, e-mail, téléphone, adresses et commandes pour traiter vos achats. Vous pouvez exporter ou supprimer vos données depuis Paramètres. Aucune donnée n'est revendue. Les paiements sont simulés et aucune donnée bancaire n'est collectée.",
+  "cookiesBody": "Les cookies essentiels gardent votre panier et votre session. Les cookies de mesure et de personnalisation sont optionnels et peuvent être refusés sans bloquer le site.",
+  "storesTitle": "Nos points de retrait",
+  "storesSubtitle": "Trouvez la pharmacie la plus proche.",
+  "acceptAll": "Tout accepter",
+  "rejectOptional": "Refuser les optionnels",
+  "savePreferences": "Enregistrer mes choix",
+  "cookieEssential": "Cookies essentiels",
+  "cookieEssentialBody": "Nécessaires au panier, à la connexion et à la sécurité.",
+  "cookieAnalytics": "Mesure d'audience",
+  "cookieAnalyticsBody": "Nous aide à améliorer les parcours, de façon anonyme.",
+  "cookieMarketing": "Personnalisation marketing",
+  "cookieMarketingBody": "Recommandations et offres adaptées à vos achats.",
+  "cookieConsentSaved": "Préférences enregistrées.",
+  "cookieBannerBody": "Nous utilisons des cookies essentiels et, avec votre accord, des cookies de mesure et de personnalisation.",
+  "cookieManage": "Gérer",
+  "cookieAccept": "Accepter",
+  "privacySection": "Données personnelles",
+  "downloadData": "Télécharger mes données",
+  "downloadDataSubtitle": "Export JSON de votre compte et de vos commandes.",
+  "deleteAccountSubtitle": "Suppression définitive de votre compte et de vos données.",
+  "deleteAccountDone": "Votre compte a été supprimé.",
+  "exportReady": "Export téléchargé.",
+  "exportFailed": "Export impossible : {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reorderReminders": "Rappels de réapprovisionnement",
+  "reorderRemindersSubtitle": "Suggérer vos essentiels après 30 jours.",
+  "legalSection": "Aide et informations",
+  "useCode": "Utiliser ce code",
+  "notEnoughPoints": "Pas assez de points."
+}

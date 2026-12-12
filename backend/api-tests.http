@@ -1,0 +1,359 @@
+### ParaBloom API — collection de test (IntelliJ IDEA / VS Code REST Client)
+### Démarrage : .\mvnw.cmd spring-boot:run
+### Variables d'environnement requises pour l'administrateur : ADMIN_EMAIL et ADMIN_PASSWORD.
+### Les jetons sont à recopier depuis les réponses « token » ci-dessous.
+
+@baseUrl = http://localhost:8080
+@token = COLLER_LE_JETON_UTILISATEUR_ICI
+@adminToken = COLLER_LE_JETON_ADMIN_ICI
+
+### ---------------------------------------------------------------------------
+### Authentification
+### ---------------------------------------------------------------------------
+
+### Inscription d'un nouveau client
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Camille Durand",
+  "email": "camille@example.com",
+  "phone": "0612345678",
+  "password": "MotDePasse123!"
+}
+
+### Connexion client
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "camille@example.com",
+  "password": "MotDePasse123!"
+}
+
+### Connexion administrateur
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@parabloom.com",
+  "password": "Admin123!"
+}
+
+### Mot de passe oublié (réponse identique quel que soit le compte)
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "camille@example.com"
+}
+
+### ---------------------------------------------------------------------------
+### Catalogue (public)
+### ---------------------------------------------------------------------------
+
+### Tous les produits, tri par popularité
+GET {{baseUrl}}/api/products
+
+### Recherche + filtres
+GET {{baseUrl}}/api/products?q=crème&category=Visage&brand=Auréliane&need=Peau%20sèche&minPrice=10&maxPrice=40&inStock=true&sort=priceAsc
+
+### Produit par identifiant
+GET {{baseUrl}}/api/products/1
+
+### Produits associés
+GET {{baseUrl}}/api/products/1/related
+
+### Avis d'un produit
+GET {{baseUrl}}/api/products/1/reviews
+
+### Marques disponibles (liste de noms, utilisée par les filtres)
+GET {{baseUrl}}/api/brands
+
+### Marques détaillées (identifiant, slug, logo, description)
+GET {{baseUrl}}/api/brands/detailed
+
+### Catégories
+GET {{baseUrl}}/api/categories
+
+### Bannières actives
+GET {{baseUrl}}/api/banners
+
+### Média généré (public)
+GET {{baseUrl}}/media/products/creme-hydratante-eclat/view-1.webp
+
+### Validation d'un code promo (public)
+POST {{baseUrl}}/api/promo/validate
+Content-Type: application/json
+
+{
+  "code": "BLOOM10"
+}
+
+### ---------------------------------------------------------------------------
+### Profil et adresses (jeton requis)
+### ---------------------------------------------------------------------------
+
+### Mon profil
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{token}}
+
+### Mise à jour du profil (renvoie un nouveau jeton)
+PUT {{baseUrl}}/api/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Camille Durand",
+  "email": "camille@example.com",
+  "phone": "0698765432"
+}
+
+### Changement de mot de passe
+PUT {{baseUrl}}/api/users/me/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "MotDePasse123!",
+  "newPassword": "NouveauMotDePasse123!"
+}
+
+### Liste des adresses
+GET {{baseUrl}}/api/addresses
+Authorization: Bearer {{token}}
+
+### Création d'une adresse
+POST {{baseUrl}}/api/addresses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "label": "Maison",
+  "street": "12 rue des Lilas",
+  "city": "Lyon",
+  "phone": "0612345678"
+}
+
+### Mise à jour d'une adresse
+PUT {{baseUrl}}/api/addresses/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "label": "Maison",
+  "street": "14 rue des Lilas",
+  "city": "Lyon",
+  "phone": "0612345678"
+}
+
+### Suppression d'une adresse
+DELETE {{baseUrl}}/api/addresses/1
+Authorization: Bearer {{token}}
+
+### ---------------------------------------------------------------------------
+### Liste d'envies (jeton requis)
+### ---------------------------------------------------------------------------
+
+### Ma liste d'envies
+GET {{baseUrl}}/api/wishlist
+Authorization: Bearer {{token}}
+
+### Ajouter / retirer un produit
+PUT {{baseUrl}}/api/wishlist/1
+Authorization: Bearer {{token}}
+
+DELETE {{baseUrl}}/api/wishlist/1
+Authorization: Bearer {{token}}
+
+### ---------------------------------------------------------------------------
+### Commandes (jeton requis)
+### ---------------------------------------------------------------------------
+
+### Création d'une commande — le client n'envoie jamais les prix.
+### Les totaux sont recalculés côté serveur, le stock décrémenté, le code promo validé.
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "productId": 1, "variantId": 1, "size": "50 ml", "quantity": 2 }
+  ],
+  "pickup": false,
+  "addressId": 1,
+  "paymentMethod": "CARD",
+  "deliveryOption": "STANDARD",
+  "promoCode": "BLOOM10"
+}
+
+### Mes commandes
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+
+### Détail d'une commande
+GET {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token}}
+
+### Avis après achat (vérifié si le produit a été acheté)
+POST {{baseUrl}}/api/products/1/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "stars": 5,
+  "content": "Excellente crème, texture légère et hydratation durable."
+}
+
+### ---------------------------------------------------------------------------
+### Administration (jeton ADMIN requis)
+### ---------------------------------------------------------------------------
+
+### Création d'un produit
+POST {{baseUrl}}/api/admin/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Crème nutrition intense",
+  "brand": "Auréliane",
+  "category": "Visage",
+  "price": 24.90,
+  "oldPrice": 29.90,
+  "stock": 12,
+  "description": "Soin nourrissant pour les peaux sèches.",
+  "descriptionEn": "Nourishing care for dry skin.",
+  "ingredients": "Aqua, Glycerin, Squalane, Panthenol, Tocopherol.",
+  "usageAdvice": "Appliquer matin et soir sur une peau nettoyée.",
+  "precautions": "Usage externe uniquement.",
+  "imageUrl": "/media/products/creme-hydratante-eclat/view-1.webp",
+  "needs": ["Peau sèche", "Hydratation"],
+  "vatRate": 20.00,
+  "loyaltyPoints": 24,
+  "featured": true,
+  "isNew": true,
+  "slug": "creme-nutrition-intense",
+  "variants": [
+    { "label": "50 ml", "price": 24.90, "oldPrice": 29.90, "stock": 8, "sku": "AUR-CNI-50" },
+    { "label": "100 ml", "price": 39.90, "stock": 4, "sku": "AUR-CNI-100" }
+  ]
+}
+
+### Mise à jour d'un produit
+PUT {{baseUrl}}/api/admin/products/11
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Crème nutrition intense",
+  "brand": "Auréliane",
+  "category": "Visage",
+  "price": 22.90,
+  "oldPrice": 29.90,
+  "stock": 8,
+  "description": "Soin nourrissant pour les peaux sèches.",
+  "imageUrl": "/media/products/creme-hydratante-eclat/view-1.webp",
+  "needs": ["Peau sèche", "Hydratation"],
+  "variants": [
+    { "label": "50 ml", "price": 22.90, "oldPrice": 29.90, "stock": 8, "sku": "AUR-CNI-50" }
+  ]
+}
+
+### Téléversement d'une photo produit (JPEG ou PNG, max 5 Mo)
+POST {{baseUrl}}/api/admin/products/11/images
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=ParaBloomBoundary
+
+--ParaBloomBoundary
+Content-Disposition: form-data; name="file"; filename="produit.jpg"
+Content-Type: image/jpeg
+
+< ./chemin/vers/produit.jpg
+--ParaBloomBoundary
+Content-Disposition: form-data; name="alt"
+
+Crème nutrition intense, vue de face
+--ParaBloomBoundary--
+
+### Téléversement d'une bannière (JPEG ou PNG, max 5 Mo)
+POST {{baseUrl}}/api/admin/banners
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=ParaBloomBoundary
+
+--ParaBloomBoundary
+Content-Disposition: form-data; name="file"; filename="banniere.png"
+Content-Type: image/png
+
+< ./chemin/vers/banniere.png
+--ParaBloomBoundary
+Content-Disposition: form-data; name="title"
+
+Rituel visage
+--ParaBloomBoundary
+Content-Disposition: form-data; name="subtitle"
+
+Nos soins du quotidien
+--ParaBloomBoundary
+Content-Disposition: form-data; name="linkType"
+
+category
+--ParaBloomBoundary
+Content-Disposition: form-data; name="linkValue"
+
+Visage
+--ParaBloomBoundary
+Content-Disposition: form-data; name="position"
+
+6
+--ParaBloomBoundary--
+
+### Mise à jour du stock
+PATCH {{baseUrl}}/api/admin/products/11/stock
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "stock": 20
+}
+
+### Suppression d'un produit
+DELETE {{baseUrl}}/api/admin/products/11
+Authorization: Bearer {{adminToken}}
+
+### Toutes les commandes
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{adminToken}}
+
+### Avancement du statut d'une commande
+PATCH {{baseUrl}}/api/admin/orders/1/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "PREPARING"
+}
+
+### ---------------------------------------------------------------------------
+### Vérifications de sécurité attendues
+### ---------------------------------------------------------------------------
+
+### 401 — sans jeton
+GET {{baseUrl}}/api/users/me
+
+### 403 — jeton client sur une route admin
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{token}}
+
+### 400 — données invalides (message français)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "pas-un-email",
+  "password": "court"
+}
+
+### 404 — commande appartenant à un autre client
+GET {{baseUrl}}/api/orders/9999
+Authorization: Bearer {{token}}

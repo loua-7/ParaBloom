@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ParaBloom — Administration</title>
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="login-view" class="login-view">
+    <div class="login-card">
+        <div class="brand">
+            <span class="brand-mark">PB</span>
+            <div>
+                <h1>ParaBloom</h1>
+                <p>Espace d'administration</p>
+            </div>
+        </div>
+        <form id="login-form" novalidate>
+            <label for="login-email">Adresse e-mail</label>
+            <input id="login-email" type="email" autocomplete="username" required placeholder="admin@parabloom.com">
+            <label for="login-password">Mot de passe</label>
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+            <p id="login-error" class="error" role="alert" hidden></p>
+            <button type="submit" id="login-button" class="btn btn-primary btn-block">Se connecter</button>
+        </form>
+        <p class="login-hint">Compte créé à partir des variables ADMIN_EMAIL et ADMIN_PASSWORD.</p>
+    </div>
+</div>
+
+<div id="app-view" class="app-view" hidden>
+    <header class="topbar">
+        <div class="brand brand-small">
+            <span class="brand-mark">PB</span>
+            <div>
+                <h1>ParaBloom</h1>
+                <p>Administration</p>
+            </div>
+        </div>
+        <nav class="tabs" aria-label="Sections">
+            <button class="tab active" data-tab="dashboard">Tableau de bord</button>
+            <button class="tab" data-tab="products">Produits</button>
+            <button class="tab" data-tab="brands">Marques</button>
+            <button class="tab" data-tab="categories">Catégories</button>
+            <button class="tab" data-tab="banners">Bannières</button>
+            <button class="tab" data-tab="promos">Codes promo</button>
+            <button class="tab" data-tab="orders">Commandes</button>
+            <button class="tab" data-tab="requests">Demandes</button>
+            <button class="tab" data-tab="stock">Stock</button>
+        </nav>
+        <div class="topbar-right">
+            <span id="admin-email" class="admin-email"></span>
+            <button id="logout-button" class="btn btn-ghost">Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section id="tab-dashboard" class="tab-panel">
+            <div class="page-head">
+                <div>
+                    <h2>Tableau de bord</h2>
+                    <p>Vue d'ensemble de l'activité ParaBloom.</p>
+                </div>
+                <button id="refresh-button" class="btn btn-ghost">Actualiser</button>
+            </div>
+            <div class="stats">
+                <article class="stat-card accent-violet">
+                    <span class="stat-label">Ventes aujourd'hui</span>
+                    <strong id="stat-sales-today" class="stat-value">—</strong>
+                    <span id="stat-orders-today" class="stat-foot">—</span>
+                </article>
+                <article class="stat-card accent-purple">
+                    <span class="stat-label">Ventes cette semaine</span>
+                    <strong id="stat-sales-week" class="stat-value">—</strong>
+                    <span id="stat-orders-week" class="stat-foot">—</span>
+                </article>
+                <article class="stat-card accent-pink">
+                    <span class="stat-label">Ventes ce mois</span>
+                    <strong id="stat-sales-month" class="stat-value">—</strong>
+                    <span id="stat-orders-month" class="stat-foot">—</span>
+                </article>
+                <article class="stat-card accent-lavender">
+                    <span class="stat-label">Stock faible</span>
+                    <strong id="stat-low-stock" class="stat-value">—</strong>
+                    <span id="stat-products" class="stat-foot">—</span>
+                </article>
+            </div>
+            <div class="dash-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Commandes par statut</h3>
+                    </div>
+                    <div id="status-breakdown" class="status-list">
+                        <p class="empty">Chargement…</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Meilleures ventes</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Quantité</th>
+                                <th>Revenu</th>
+                            </tr>
+                            </thead>
+                            <tbody id="top-products-body">
+                            <tr><td colspan="3" class="empty">Chargement…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Alertes de stock (≤ 5)</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Marque</th>
+                                <th>Stock</th>
+                            </tr>
+                            </thead>
+                            <tbody id="low-stock-body">
+                            <tr><td colspan="3" class="empty">Chargement…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Dernières commandes</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Client</th>
+                                <th>Total</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody id="recent-orders-body">
+                            <tr><td colspan="4" class="empty">Chargement…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-products" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Produits</h2>
+                    <p>Gérer le catalogue, les prix et le stock.</p>
+                </div>
+                <button id="new-product-button" class="btn btn-primary">Nouveau produit</button>
+            </div>
+            <div class="toolbar">
+                <input id="product-search" type="search" placeholder="Rechercher un produit, une marque…" aria-label="Rechercher un produit">
+                <button id="product-search-button" class="btn btn-ghost">Rechercher</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Marque</th>
+                            <th>Catégorie</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Statut</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="products-body">
+                        <tr><td colspan="7" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="products-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-brands" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Marques</h2>
+                    <p>Créer et mettre à jour les marques du catalogue.</p>
+                </div>
+                <button id="new-brand-button" class="btn btn-primary">Nouvelle marque</button>
+            </div>
+            <div class="toolbar">
+                <input id="brand-search" type="search" placeholder="Rechercher une marque…" aria-label="Rechercher une marque">
+                <button id="brand-search-button" class="btn btn-ghost">Rechercher</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Identifiant URL</th>
+                            <th>Description</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="brands-body">
+                        <tr><td colspan="4" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="brands-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-categories" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Catégories</h2>
+                    <p>Organiser les rayons de la boutique.</p>
+                </div>
+                <button id="new-category-button" class="btn btn-primary">Nouvelle catégorie</button>
+            </div>
+            <div class="toolbar">
+                <input id="category-search" type="search" placeholder="Rechercher une catégorie…" aria-label="Rechercher une catégorie">
+                <button id="category-search-button" class="btn btn-ghost">Rechercher</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Identifiant URL</th>
+                            <th>Description</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="categories-body">
+                        <tr><td colspan="4" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="categories-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-banners" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Bannières</h2>
+                    <p>Téléverser et gérer les visuels de la page d'accueil.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <h3>Nouvelle bannière</h3>
+                </div>
+                <form id="banner-form" class="form-grid">
+                    <div class="field span-2">
+                        <label for="banner-file">Image (JPEG ou PNG, max 5 Mo)</label>
+                        <input id="banner-file" type="file" accept="image/jpeg,image/png" required>
+                    </div>
+                    <div class="field span-2">
+                        <label for="banner-title">Titre</label>
+                        <input id="banner-title" required maxlength="180">
+                    </div>
+                    <div class="field span-2">
+                        <label for="banner-subtitle">Sous-titre</label>
+                        <input id="banner-subtitle" maxlength="255" placeholder="Facultatif">
+                    </div>
+                    <div class="field">
+                        <label for="banner-link-type">Type de lien</label>
+                        <select id="banner-link-type">
+                            <option value="none">Aucun</option>
+                            <option value="search">Recherche</option>
+                            <option value="category">Catégorie</option>
+                            <option value="brand">Marque</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="banner-link-value">Valeur du lien</label>
+                        <input id="banner-link-value" maxlength="255" placeholder="Visage, Auréliane…">
+                    </div>
+                    <div class="field">
+                        <label for="banner-position">Position</label>
+                        <input id="banner-position" type="number" min="0" step="1" value="0">
+                    </div>
+                    <div class="field checkbox-row">
+                        <label><input id="banner-active" type="checkbox" checked> Active</label>
+                    </div>
+                    <p id="banner-error" class="error span-2" role="alert" hidden></p>
+                    <div class="modal-actions span-2">
+                        <button type="submit" class="btn btn-primary">Téléverser la bannière</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <h3>Bannières</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Aperçu</th>
+                            <th>Titre</th>
+                            <th>Lien</th>
+                            <th>Position</th>
+                            <th>État</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="banners-body">
+                        <tr><td colspan="6" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="banners-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-promos" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Codes promo</h2>
+                    <p>Créer des remises publiques ou réservées aux points fidélité.</p>
+                </div>
+                <button id="new-promo-button" class="btn btn-primary">Nouveau code</button>
+            </div>
+            <div class="toolbar">
+                <input id="promo-search" type="search" placeholder="Rechercher un code…" aria-label="Rechercher un code promo">
+                <button id="promo-search-button" class="btn btn-ghost">Rechercher</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Remise</th>
+                            <th>Portée</th>
+                            <th>Coût en points</th>
+                            <th>État</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="promos-body">
+                        <tr><td colspan="6" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="promos-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-orders" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Commandes</h2>
+                    <p>Suivre, annoter et faire évoluer le statut des commandes.</p>
+                </div>
+                <button id="export-orders-button" class="btn btn-ghost">Exporter en CSV</button>
+            </div>
+            <div class="toolbar">
+                <input id="order-search" type="search" placeholder="Référence, client ou e-mail…" aria-label="Rechercher une commande">
+                <select id="order-status-filter" aria-label="Filtrer par statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="RECEIVED">Reçue</option>
+                    <option value="PREPARING">En préparation</option>
+                    <option value="IN_DELIVERY">En livraison</option>
+                    <option value="DELIVERED">Livrée</option>
+                    <option value="CANCELLED">Annulée</option>
+                </select>
+                <button id="order-search-button" class="btn btn-ghost">Filtrer</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Mode</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                        <tr><td colspan="7" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="orders-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-requests" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Demandes de mot de passe</h2>
+                    <p>Clients qui ont utilisé « Mot de passe oublié ». Définissez un nouveau mot de passe, puis communiquez-le au client.</p>
+                </div>
+            </div>
+            <div class="toolbar">
+                <select id="request-status-filter" aria-label="Filtrer les demandes">
+                    <option value="PENDING">En attente</option>
+                    <option value="DONE">Traitées</option>
+                    <option value="DISMISSED">Ignorées</option>
+                    <option value="ALL">Toutes</option>
+                </select>
+                <button id="refresh-requests-button" class="btn btn-ghost">Actualiser</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Dernière demande</th>
+                            <th>État</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="requests-body">
+                        <tr><td colspan="4" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="requests-pager" class="pager"></div>
+            </div>
+        </section>
+
+        <section id="tab-stock" class="tab-panel" hidden>
+            <div class="page-head">
+                <div>
+                    <h2>Journal du stock</h2>
+                    <p>Historique des mouvements de stock, du plus récent au plus ancien.</p>
+                </div>
+                <button id="refresh-stock-button" class="btn btn-ghost">Actualiser</button>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Produit</th>
+                            <th>Variante</th>
+                            <th>Variation</th>
+                            <th>Stock après</th>
+                            <th>Motif</th>
+                        </tr>
+                        </thead>
+                        <tbody id="stock-body">
+                        <tr><td colspan="6" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="stock-pager" class="pager"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="product-modal" class="modal" hidden>
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3 id="product-modal-title">Nouveau produit</h3>
+            <button id="close-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <form id="product-form" class="form-grid">
+            <input id="product-id" type="hidden">
+            <div class="field span-2">
+                <label for="product-name">Nom</label>
+                <input id="product-name" required maxlength="180">
+            </div>
+            <div class="field">
+                <label for="product-brand">Marque</label>
+                <input id="product-brand" required maxlength="120">
+            </div>
+            <div class="field">
+                <label for="product-category">Catégorie</label>
+                <select id="product-category" required>
+                    <option>Visage</option>
+                    <option>Corps</option>
+                    <option>Cheveux</option>
+                    <option>Hygiène</option>
+                    <option>Bébé</option>
+                    <option>Compléments</option>
+                    <option>Bio</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="product-price">Prix (€)</label>
+                <input id="product-price" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="field">
+                <label for="product-old-price">Ancien prix (€)</label>
+                <input id="product-old-price" type="number" min="0" step="0.01" placeholder="Facultatif">
+            </div>
+            <div class="field">
+                <label for="product-stock">Stock</label>
+                <input id="product-stock" type="number" min="0" step="1" required value="0">
+            </div>
+            <div class="field">
+                <label for="product-image">Image (URL ou chemin /media)</label>
+                <input id="product-image" type="text" placeholder="/media/products/…">
+            </div>
+            <div class="field span-2">
+                <label for="product-upload">Remplacer par une photo (JPEG ou PNG, max 5 Mo)</label>
+                <div class="upload-row">
+                    <input id="product-upload" type="file" accept="image/jpeg,image/png">
+                    <input id="product-upload-alt" maxlength="255" placeholder="Texte alternatif (facultatif)">
+                    <button type="button" id="upload-product-image" class="btn btn-ghost">Téléverser</button>
+                </div>
+                <p class="hint">Enregistrez d'abord le produit : la photo est ajoutée à sa galerie et devient l'image principale si aucune n'existe.</p>
+            </div>
+            <div class="field span-2">
+                <label for="product-needs">Besoins (séparés par des virgules)</label>
+                <input id="product-needs" placeholder="Peau sèche, Hydratation">
+            </div>
+            <div class="field span-2">
+                <label for="product-description">Description (français)</label>
+                <textarea id="product-description" rows="3"></textarea>
+            </div>
+            <div class="field span-2">
+                <label for="product-description-en">Description (anglais)</label>
+                <textarea id="product-description-en" rows="2"></textarea>
+            </div>
+            <div class="field span-2">
+                <label for="product-ingredients">Ingrédients (INCI)</label>
+                <textarea id="product-ingredients" rows="2"></textarea>
+            </div>
+            <div class="field span-2">
+                <label for="product-usage">Conseils d'utilisation</label>
+                <textarea id="product-usage" rows="2"></textarea>
+            </div>
+            <div class="field span-2">
+                <label for="product-precautions">Précautions d'emploi</label>
+                <textarea id="product-precautions" rows="2"></textarea>
+            </div>
+            <div class="field">
+                <label for="product-vat">TVA (%)</label>
+                <input id="product-vat" type="number" min="0" max="100" step="0.01" value="20">
+            </div>
+            <div class="field">
+                <label for="product-loyalty">Points fidélité</label>
+                <input id="product-loyalty" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="field">
+                <label for="product-slug">Identifiant URL</label>
+                <input id="product-slug" maxlength="180" placeholder="creme-hydratante">
+            </div>
+            <div class="field checkbox-row">
+                <label><input id="product-featured" type="checkbox"> Mettre en avant</label>
+                <label><input id="product-new" type="checkbox"> Nouveauté</label>
+            </div>
+            <div class="field span-2">
+                <label for="product-variants">Variantes (une par ligne : libellé | prix | ancien prix | stock | SKU)</label>
+                <textarea id="product-variants" rows="3" placeholder="50 ml | 24.90 | 28.63 | 20 | AUR-001-50"></textarea>
+                <p class="hint">Laissez vide pour ne conserver aucune variante. Une variante existante non listée est supprimée.</p>
+            </div>
+            <p id="product-error" class="error span-2" role="alert" hidden></p>
+            <div class="modal-actions span-2">
+                <button type="button" id="cancel-product" class="btn btn-ghost">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="entity-modal" class="modal" hidden>
+    <div class="modal-card modal-card-small">
+        <div class="modal-head">
+            <h3 id="entity-modal-title">Modifier</h3>
+            <button id="close-entity-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <form id="entity-form" class="form-grid">
+            <input id="entity-id" type="hidden">
+            <div class="field span-2">
+                <label for="entity-name">Nom</label>
+                <input id="entity-name" required maxlength="120">
+            </div>
+            <div class="field span-2">
+                <label for="entity-slug">Identifiant URL</label>
+                <input id="entity-slug" maxlength="140" placeholder="Généré automatiquement si vide">
+            </div>
+            <div class="field span-2">
+                <label for="entity-image">Image (URL ou chemin /media)</label>
+                <input id="entity-image" maxlength="500" placeholder="Facultatif">
+            </div>
+            <div class="field span-2">
+                <label for="entity-description">Description</label>
+                <textarea id="entity-description" rows="3"></textarea>
+            </div>
+            <p id="entity-error" class="error span-2" role="alert" hidden></p>
+            <div class="modal-actions span-2">
+                <button type="button" id="cancel-entity" class="btn btn-ghost">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="promo-modal" class="modal" hidden>
+    <div class="modal-card modal-card-small">
+        <div class="modal-head">
+            <h3 id="promo-modal-title">Nouveau code promo</h3>
+            <button id="close-promo-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <form id="promo-form" class="form-grid">
+            <input id="promo-id" type="hidden">
+            <div class="field">
+                <label for="promo-code">Code</label>
+                <input id="promo-code" required maxlength="40" placeholder="BLOOM10">
+            </div>
+            <div class="field">
+                <label for="promo-discount">Remise (%)</label>
+                <input id="promo-discount" type="number" min="1" max="100" step="1" required value="10">
+            </div>
+            <div class="field">
+                <label for="promo-user">Client (facultatif)</label>
+                <input id="promo-user" type="number" min="1" step="1" placeholder="Identifiant client">
+            </div>
+            <div class="field">
+                <label for="promo-points">Coût en points</label>
+                <input id="promo-points" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="field checkbox-row span-2">
+                <label><input id="promo-active" type="checkbox" checked> Actif</label>
+            </div>
+            <p id="promo-error" class="error span-2" role="alert" hidden></p>
+            <div class="modal-actions span-2">
+                <button type="button" id="cancel-promo" class="btn btn-ghost">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="banner-modal" class="modal" hidden>
+    <div class="modal-card modal-card-small">
+        <div class="modal-head">
+            <h3>Modifier la bannière</h3>
+            <button id="close-banner-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <form id="banner-edit-form" class="form-grid">
+            <input id="banner-edit-id" type="hidden">
+            <div class="field span-2">
+                <label for="banner-edit-title">Titre</label>
+                <input id="banner-edit-title" required maxlength="180">
+            </div>
+            <div class="field span-2">
+                <label for="banner-edit-subtitle">Sous-titre</label>
+                <input id="banner-edit-subtitle" maxlength="255">
+            </div>
+            <div class="field span-2">
+                <label for="banner-edit-image">Image (URL ou chemin /media)</label>
+                <input id="banner-edit-image" required maxlength="500">
+            </div>
+            <div class="field">
+                <label for="banner-edit-link-type">Type de lien</label>
+                <select id="banner-edit-link-type">
+                    <option value="none">Aucun</option>
+                    <option value="search">Recherche</option>
+                    <option value="category">Catégorie</option>
+                    <option value="brand">Marque</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="banner-edit-link-value">Valeur du lien</label>
+                <input id="banner-edit-link-value" maxlength="255">
+            </div>
+            <div class="field">
+                <label for="banner-edit-position">Position</label>
+                <input id="banner-edit-position" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="field checkbox-row">
+                <label><input id="banner-edit-active" type="checkbox"> Active</label>
+            </div>
+            <p id="banner-edit-error" class="error span-2" role="alert" hidden></p>
+            <div class="modal-actions span-2">
+                <button type="button" id="cancel-banner-edit" class="btn btn-ghost">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="request-modal" class="modal" hidden>
+    <div class="modal-card modal-card-small">
+        <div class="modal-head">
+            <h3>Réinitialiser le mot de passe</h3>
+            <button id="close-request-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <form id="request-form" class="form-grid">
+            <p id="request-who" class="span-2"></p>
+            <div class="field span-2">
+                <label for="request-password">Nouveau mot de passe (facultatif)</label>
+                <input id="request-password" type="text" maxlength="72" autocomplete="off" placeholder="Laisser vide pour en générer un">
+                <span class="muted">8 caractères minimum, avec au moins une lettre et un chiffre.</span>
+            </div>
+            <p id="request-error" class="error span-2" role="alert" hidden></p>
+            <div class="modal-actions span-2">
+                <button type="button" id="cancel-request" class="btn btn-ghost">Annuler</button>
+                <button type="submit" class="btn btn-primary">Réinitialiser</button>
+            </div>
+        </form>
+        <div id="request-result" class="request-result" hidden>
+            <p>Le mot de passe est défini. Communiquez-le au client, il ne sera plus affiché :</p>
+            <div class="temp-password">
+                <code id="request-temp-password"></code>
+                <button type="button" id="copy-temp-password" class="btn btn-ghost btn-small">Copier</button>
+            </div>
+            <p class="muted">Le client pourra le changer dans Profil &gt; Modifier mon profil.</p>
+            <div class="modal-actions">
+                <button type="button" id="request-done" class="btn btn-primary">Terminé</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="order-modal" class="modal" hidden>
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3 id="order-modal-title">Commande</h3>
+            <button id="close-order-modal" class="icon-button" aria-label="Fermer">×</button>
+        </div>
+        <div id="order-detail" class="order-detail"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

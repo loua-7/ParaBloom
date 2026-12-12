@@ -1,0 +1,35 @@
+# ParaBloom - PostgreSQL 17 for local development.
+# Usage (from /database):
+#   docker compose --env-file ../.env up -d
+#   docker compose logs -f postgres
+# The schema itself is created by Flyway when the Spring Boot backend starts.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: parabloom-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-parabloom_db}
+      POSTGRES_USER: ${POSTGRES_USER:-parabloom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-parabloom}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - parabloom_pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-parabloom} -d ${POSTGRES_DB:-parabloom_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  parabloom_pgdata:
+    name: parabloom_pgdata
